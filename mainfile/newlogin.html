@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hopebridge - Empowering the Physically Challenged</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #43b3ae;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #f5f5f5);
+            min-height: 100vh;
+            padding-top: 60px;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            background-size: cover;
+            padding: 80px 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 15px 20px;
+        }
+        
+        .auth-card {
+            max-width: 500px;
+            margin: 0 auto;
+            border-top: 5px solid var(--accent);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+        
+        .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 0.25rem rgba(67, 179, 174, 0.25);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .accessibility-bar {
+            background: var(--dark);
+            color: white;
+            padding: 8px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1030;
+        }
+        
+        .accessibility-bar .container {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        .accessibility-btn {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .user-type-selector {
+            display: flex;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        
+        .user-type-btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            background: #e9ecef;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .user-type-btn.active {
+            background: white;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .step {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .step.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 20px;
+            height: 2px;
+            background: #e9ecef;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 50px 0;
+            }
+            
+            .card {
+                margin-bottom: 20px;
+            }
+        }
+
+    
+body { background-color: #f8f9fa; font-family: Arial; }
+.form-container { max-width: 400px; margin: 60px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+.navbar { background: linear-gradient(135deg, #2c3e50, #4ca1af); }
+.navbar-brand, .nav-link { color: white !important; }
+
+    </style>
+</head>
+<body>
+    <!-- Accessibility Bar -->
+    <div class="accessibility-bar">
+        <div class="container">
+            <button class="accessibility-btn">
+                <i class="fas fa-volume-up"></i> Read Aloud
+            </button>
+            <button class="accessibility-btn">
+                <i class="fas fa-adjust"></i> High Contrast
+            </button>
+            <button class="accessibility-btn">
+                <i class="fas fa-text-height"></i> Increase Font
+            </button>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-hands-helping me-2"></i>HOPEBRIDGE
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#login">login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container" id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section text-center text-white">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <h1 class="display-4 fw-bold mb-4">Empowering the Physically Challenged</h1>
+                        <p class="lead mb-5">Connecting individuals with verified trainers and volunteers to learn life skills and gain independence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- login section -->
+<div class="form-container" id="login">
+    <h2 class="text-center">Login</h2>
+    <form>
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" placeholder="Enter email">
+        </div>
+        <div class="mb-3">
+            <label>Password</label>
+            <input type="password" class="form-control" placeholder="Enter password">
+        </div>
+        
+        <a href="newhopbridge.html" class="btn btn-primary w-100 mt-3">login</a>
+        <div class="text-center mt-3">
+            <p>Don't have an account? <a href="signup.html" >Sign Up</a></p>
+        </div>
+    </form>
+</div>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5 h1" style="color:rgb(10, 76, 117);">How Hopebridge Works</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <h4 class="card-title">Create Profile</h4>
+                                <p class="card-text">Register as a learner seeking skills or a volunteer ready to help others.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-search-location"></i>
+                                </div>
+                                <h4 class="card-title">Find Matches</h4>
+                                <p class="card-text">Our system matches learners with verified volunteers based on location and skills.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-hands-helping"></i>
+                                </div>
+                                <h4 class="card-title">Learn & Grow</h4>
+                                <p class="card-text">Connect and start learning valuable life skills at your own pace.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <h3 class="mb-3">Hopebridge - Empowering the Physically Challenged</h3>
+            <p>Creating a network of support through volunteers and verified trainers</p>
+            <div class="mt-4">
+                <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p class="mt-4 mb-0">© 2023 Hopebridge. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+
+    
+</body>
+</html>
